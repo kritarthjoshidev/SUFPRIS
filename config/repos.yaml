@@ -1,0 +1,28 @@
+repos:
+  - name: anuga_core
+    path: repos/anuga_core
+    role: Hydrodynamic flood simulation
+  - name: SFINCS
+    path: repos/SFINCS
+    role: Fast flood scenario simulation
+  - name: hydromt_sfincs
+    path: repos/hydromt_sfincs
+    role: Build SFINCS models from geodata
+  - name: context_aware_flood_model
+    path: repos/context_aware_flood_model
+    role: Deep learning urban flood forecasting
+  - name: Sen1Floods11
+    path: repos/Sen1Floods11
+    role: SAR flood benchmark and labels
+  - name: DeepSARFlood
+    path: repos/DeepSARFlood
+    role: SAR flood segmentation
+  - name: pysheds
+    path: repos/pysheds
+    role: DEM-based terrain and watershed features
+  - name: ml-flood-prediction
+    path: repos/ml-flood-prediction
+    role: Baseline ML reference
+  - name: Flood-disaster-prediction
+    path: repos/Flood-disaster-prediction
+    role: Bayesian flood risk reference

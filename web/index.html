@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUFPRIS Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Manrope:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">Smart Urban Flood Prediction & Readiness Intelligence System</p>
+      <h1>SUFPRIS Command Center</h1>
+      <p class="subtitle">Predict flood risk, test scenarios, and rank wards from one live interface.</p>
+      <div class="actions">
+        <button id="btn-health" class="btn ghost">Check API Health</button>
+        <button id="btn-metrics" class="btn ghost">Load Model Metrics</button>
+        <button id="btn-history" class="btn ghost">Recent Runs</button>
+      </div>
+      <div id="top-status" class="status-pill">Waiting for backend...</div>
+    </header>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>Live Location Scan</h2>
+        <div class="form-grid">
+          <label>Location Name (City/Area)<input id="live-location-query" value="Pune" /></label>
+          <label>Ward ID<input id="live-ward-id" value="AUTO-WARD" /></label>
+          <label>Latitude (optional)<input id="live-latitude" type="number" step="0.0001" placeholder="18.5204" /></label>
+          <label>Longitude (optional)<input id="live-longitude" type="number" step="0.0001" placeholder="73.8567" /></label>
+          <label>Auto Interval (sec)<input id="auto-interval" type="number" min="60" value="300" /></label>
+          <label>Drainage Capacity<input id="live-drain-capacity" type="number" min="0" max="100" value="45" /></label>
+          <button id="btn-live-scan" class="btn primary" type="button">Run Live Scan</button>
+          <button id="btn-auto-start" class="btn warn" type="button">Start Auto Run</button>
+          <button id="btn-auto-stop" class="btn ghost" type="button">Stop Auto Run</button>
+          <button id="btn-auto-status" class="btn ghost" type="button">Refresh Auto Status</button>
+        </div>
+        <div id="live-output" class="result-card">
+          <p class="muted">Live scan output will appear here.</p>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h2>Auto Run Status</h2>
+        <div id="auto-output" class="result-card">
+          <p class="muted">Auto scheduler status will appear here.</p>
+        </div>
+        <h3>Recent Run Events</h3>
+        <div id="runs-output" class="table-wrap">
+          <p class="muted">Click "Recent Runs" to load history.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>Single Ward Prediction</h2>
+        <form id="predict-form" class="form-grid">
+          <label>Ward ID<input name="ward_id" value="W-12" /></label>
+          <label>Elevation (m)<input name="elevation_m" type="number" step="0.1" value="13" required /></label>
+          <label>Slope (deg)<input name="slope_deg" type="number" step="0.1" value="1.9" required /></label>
+          <label>Drainage Density<input name="drainage_density" type="number" step="0.01" value="0.62" required /></label>
+          <label>Impervious Ratio (0-1)<input name="impervious_ratio" type="number" step="0.01" min="0" max="1" value="0.78" required /></label>
+          <label>Rain 24h (mm)<input name="rain_24h_mm" type="number" step="0.1" value="145" required /></label>
+          <label>Forecast Rain 6h (mm)<input name="rain_forecast_6h_mm" type="number" step="0.1" value="42" /></label>
+          <label>Distance to River (km)<input name="distance_to_river_km" type="number" step="0.1" value="1.8" /></label>
+          <label>Drain Blockage Index<input name="drain_blockage_index" type="number" step="0.01" min="0" max="1" value="0.71" /></label>
+          <label>Soil Saturation<input name="soil_saturation" type="number" step="0.01" min="0" max="1" value="0.68" /></label>
+          <label>Water Level Trend<input name="water_level_trend" type="number" step="0.01" min="-2" max="2" value="0.52" /></label>
+          <label>Drainage Capacity<input name="drainage_capacity" type="number" min="0" max="100" value="35" required /></label>
+          <label>Flood History Resilience<input name="flood_history_resilience" type="number" min="0" max="100" value="30" required /></label>
+          <label>Rainfall Resilience<input name="rainfall_resilience" type="number" min="0" max="100" value="42" required /></label>
+          <label>Slope Resilience<input name="slope_resilience" type="number" min="0" max="100" value="55" required /></label>
+          <button class="btn primary" type="submit">Run Prediction</button>
+        </form>
+      </article>
+
+      <article class="panel">
+        <h2>Live Decision Output</h2>
+        <div id="result-card" class="result-card">
+          <p class="muted">Prediction results will appear here.</p>
+        </div>
+        <h3>Recommendations</h3>
+        <ul id="recommendations" class="recommendations"></ul>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>Scenario Stress Test</h2>
+        <div class="form-grid scenario">
+          <label>Rain Delta 6h (mm)<input id="scenario-rain" type="number" value="30" /></label>
+          <label>Blockage Delta<input id="scenario-blockage" type="number" step="0.01" value="0.18" /></label>
+          <label>Water Level Delta<input id="scenario-water" type="number" step="0.01" value="0.25" /></label>
+          <button id="btn-scenario" class="btn warn" type="button">Run Scenario</button>
+        </div>
+        <div id="scenario-result" class="scenario-result muted">No scenario run yet.</div>
+      </article>
+
+      <article class="panel">
+        <h2>Ward Batch Ranking</h2>
+        <div class="batch-actions">
+          <button id="btn-generate-wards" class="btn ghost" type="button">Generate Sample Wards</button>
+          <button id="btn-batch" class="btn primary" type="button">Score All Wards</button>
+        </div>
+        <div id="batch-table-wrap" class="table-wrap">
+          <table id="batch-table">
+            <thead>
+              <tr>
+                <th>Ward</th>
+                <th>Risk Prob.</th>
+                <th>Risk Level</th>
+                <th>Readiness</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
